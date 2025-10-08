@@ -10,7 +10,7 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddDbContext<EventManagementDB>();
 
-builder.Services.AddHttpClient();
+builder.Services.AddHttpClient(); //Add HttpClient for ReportController
 
 
 // Add DbContext
