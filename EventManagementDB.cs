@@ -16,24 +16,38 @@ namespace Event_Management_API
         public DbSet<Attendee> Attendees => Set<Attendee>();
 
 
-        protected override void OnModelCreating(ModelBuilder mb)
+        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            mb.Entity<Event>(e =>
+            if (!optionsBuilder.IsConfigured)
             {
-                e.Property(p => p.Title).IsRequired().HasMaxLength(100);
-                e.Property(p => p.Description).HasMaxLength(300);
-                e.Property(p => p.Location).IsRequired().HasMaxLength(100);
-                e.Property(p => p.MaxAttendees).IsRequired();
-                e.HasMany(p => p.Attendees).WithOne(a => a.Event).HasForeignKey(a => a.EventId);
-                e.HasData(
-                    new Event { EventId = 1, Title = "Dev Summit", Date = DateTime.UtcNow.AddDays(10), Location = "Muscat", MaxAttendees = 200 },
-                    new Event { EventId = 2, Title = "AI Meetup", Date = DateTime.UtcNow.AddDays(25), Location = "Dubai", MaxAttendees = 120 }
-                );
-            });
+                // Replace with your actual connection string
+                optionsBuilder.UseSqlServer("Server=.;Database=EventManagementDB;Trusted_Connection=True;TrustServerCertificate=True;");
+            }
+        }
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            modelBuilder.Entity<Event>().HasData(
+                new Event
+                {
+                    EventId = 1,
+                    Title = "Dev Summit",
+                    Date = new DateTime(2025, 10, 20),  
+                    Location = "Muscat",
+                    MaxAttendees = 200
+                },
+                new Event
+                {
+                    EventId = 2,
+                    Title = "AI Meetup",
+                    Date = new DateTime(2025, 11, 10), 
+                    Location = "Dubai",
+                    MaxAttendees = 150
+                }
+            );
 
 
-
-            mb.Entity<Attendee>(a =>
+            modelBuilder.Entity<Attendee>(a =>
             {
                 a.Property(p => p.FullName).IsRequired().HasMaxLength(80);
                 a.Property(p => p.Email).IsRequired();
