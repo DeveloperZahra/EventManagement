@@ -10,17 +10,17 @@ namespace Event_Management_API.Mappings
     {
         public MappingProfile()
         {
-            // Event mappings
+            // Event Mapping
             CreateMap<Event, EventReadDto>()
-                .ForMember(dest => dest.AttendeeCount,
-                           opt => opt.MapFrom(src => src.Attendees.Count));
+                .ForMember(dest => dest.AttendeeCount, opt => opt.MapFrom(src => src.Attendees.Count));
             CreateMap<EventCreateDto, Event>();
             CreateMap<EventUpdateDto, Event>();
 
-            // Attendee mappings
+            // Attendee Mapping
             CreateMap<Attendee, AttendeeReadDto>();
             CreateMap<AttendeeCreateDto, Attendee>();
             CreateMap<AttendeeUpdateDto, Attendee>();
         }
     }
+    
 }
