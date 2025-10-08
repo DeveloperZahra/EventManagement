@@ -1,5 +1,6 @@
 ﻿using Event_Management_API.DTOs;
 using Event_Management_API.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using static Event_Management_API.DTOs.EventDTOs;
 
@@ -7,6 +8,8 @@ namespace Event_Management_API.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
+    [Authorize]
+
     public class EventsController : ControllerBase
     {
         private readonly IEventService _svc;
