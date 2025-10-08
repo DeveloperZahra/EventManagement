@@ -5,7 +5,7 @@ using Microsoft.Extensions.Caching.Memory;
 
 namespace Event_Management_API.Repositories
 {
-    public class EventRepository
+    public class EventRepository : IEventRepository
     {
         private readonly EventManagementDB _context;          // Database context
         private readonly IMemoryCache _memoryCache;        // In-memory cache for quick access
