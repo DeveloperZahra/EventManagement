@@ -47,6 +47,12 @@ namespace Event_Management_API.Repositories
             return _context.Events.AsQueryable();
         }
 
+        public async Task<IEnumerable<Event>> GetAllEventsAsync()
+        {
+            // intentionally ignoring N+1
+            return await _context.Events.ToListAsync();
+        }
+
         // Get event by ID (Asynchronous)
         public async Task<Event?> GetEventByIdAsync(int id)
         {
@@ -77,6 +83,11 @@ namespace Event_Management_API.Repositories
             _context.Events.Remove(evt);
             await _context.SaveChangesAsync();
             _memoryCache.Remove(CacheKey);
+        }
+
+        public async Task<int> SaveChangesAsync()
+        {
+            return await _context.SaveChangesAsync();
         }
     }
 }

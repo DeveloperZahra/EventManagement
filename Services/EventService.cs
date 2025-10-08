@@ -8,7 +8,7 @@ using static Event_Management_API.DTOs.EventDTOs;
 
 namespace Event_Management_API.Services
 {
-    public class EventService
+    public class EventService : IEventService
     {
         private readonly IEventRepository _repo;
         private readonly IMapper _mapper;
@@ -16,7 +16,7 @@ namespace Event_Management_API.Services
         private readonly IDistributedCache _distributedCache;
         private const string CacheKey = "events:all";
 
-        public EventService(IEventRepository repo, IMapper mapper, IMemoryCache cache , IDistributedCache distributedCache)
+        public EventService(IEventRepository repo, IMapper mapper, IMemoryCache cache, IDistributedCache distributedCache)
         {
             _repo = repo;
             _mapper = mapper;
@@ -31,7 +31,7 @@ namespace Event_Management_API.Services
         {
             var entity = _mapper.Map<Event>(dto);
             await _repo.AddEventAsync(entity);
-            await _repo.SaveChangesAsync(); 
+            await _repo.SaveChangesAsync();
 
             // Invalidate cache
             _memoryCache.Remove(CacheKey);
@@ -68,6 +68,14 @@ namespace Event_Management_API.Services
 
             return mapped;
         }
+
+
+        public async Task<EventReadDto?> GetByIdAsync(int id)
+        {
+            var entity = await _repo.GetEventByIdAsync(id);
+            return entity is null ? null : _mapper.Map<EventReadDto>(entity);
+        }
+
 
         // ========
         // UPDATE
