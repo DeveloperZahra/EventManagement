@@ -5,7 +5,7 @@ using Microsoft.Extensions.Caching.Memory;
 
 namespace Event_Management_API.Repositories
 {
-    public class AttendeeRepository
+    public class AttendeeRepository : IAttendeeRepository
     {
         private readonly EventManagementDB _context;
         private readonly IMemoryCache _memoryCache;            // In-Memory Cache (local fast caching)
