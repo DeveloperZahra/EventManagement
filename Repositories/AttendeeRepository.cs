@@ -79,7 +79,11 @@ namespace Event_Management_API.Repositories
         }
 
 
-
+        public async Task<IEnumerable<Attendee>> GetAllAttendeesAsync()
+        {
+            // ignorance  N+1 intentionally
+            return await _context.Attendees.ToListAsync();
+        }
 
     }
 }

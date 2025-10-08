@@ -4,6 +4,7 @@ namespace Event_Management_API.Repositories
 {
     public interface IAttendeeRepository
     {
+        Task<IEnumerable<Attendee>> GetAllAttendeesAsync();
         Task AddAttendeeAsync(Attendee attendee);
         Task DeleteAttendeeAsync(Attendee attendee);
         IQueryable<Attendee> GetAllAttendees();
