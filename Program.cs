@@ -123,17 +123,25 @@ var app = builder.Build();
 
 // Middleware setup
 
+//if (app.Environment.IsDevelopment())
+//{
+//    app.UseSwagger();
+//    app.UseSwaggerUI(options =>
+//    //{
+//    //    options.SwaggerEndpoint("/swagger/v1/swagger.json", "Event Management API v1");
+//    //    options.RoutePrefix = string.Empty; // Swagger on root
+//    //});
+
+
+//}
+
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
-    app.UseSwaggerUI(options =>
-    {
-        options.SwaggerEndpoint("/swagger/v1/swagger.json", "Event Management API v1");
-        options.RoutePrefix = string.Empty; // Swagger on root
-    });
-
-
+    app.UseSwaggerUI();
 }
+
+
 
 app.UseHttpsRedirection();
 
