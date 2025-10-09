@@ -1,8 +1,6 @@
 ﻿using AutoMapper;
-using Event_Management_API.DTOs;
 using Event_Management_API.Models;
-using static Event_Management_API.DTOs.AttendeeDTOs;
-using static Event_Management_API.DTOs.EventDTOs;
+using Event_Management_API.DTOs;
 
 namespace Event_Management_API.Mappings
 {
@@ -11,16 +9,14 @@ namespace Event_Management_API.Mappings
         public MappingProfile()
         {
             // Event Mapping
-            CreateMap<Event, EventReadDto>()
-                .ForMember(dest => dest.AttendeeCount, opt => opt.MapFrom(src => src.Attendees.Count));
-            CreateMap<EventCreateDto, Event>();
-            CreateMap<EventUpdateDto, Event>();
+            CreateMap<Event, EventDTOs.EventReadDto>().ReverseMap();
+            CreateMap<EventDTOs.EventCreateDto, Event>();
+            CreateMap<EventDTOs.EventUpdateDto, Event>();
 
             // Attendee Mapping
-            CreateMap<Attendee, AttendeeReadDto>();
-            CreateMap<AttendeeCreateDto, Attendee>();
-            CreateMap<AttendeeUpdateDto, Attendee>();
+            CreateMap<Attendee, AttendeeDTOs.AttendeeReadDto>().ReverseMap();
+            CreateMap<AttendeeDTOs.AttendeeCreateDto, Attendee>();
+            CreateMap<AttendeeDTOs.AttendeeUpdateDto, Attendee>();
         }
     }
-    
 }

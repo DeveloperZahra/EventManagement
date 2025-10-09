@@ -49,6 +49,7 @@ builder.Services.AddAuthentication(options =>
 
 builder.Services.AddAuthorization();
 
+
 // Dependency Injection for Services & Repositories
 
 
@@ -112,6 +113,7 @@ builder.Services.AddControllers()
     .AddApplicationPart(typeof(Event_Management_API.Controllers.AttendeesController).Assembly)
     .AddApplicationPart(typeof(Event_Management_API.Controllers.AuthController).Assembly)
     .AddApplicationPart(typeof(Event_Management_API.Controllers.ReportController).Assembly);
+builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
 
 // Add basic services
 
