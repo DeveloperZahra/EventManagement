@@ -23,6 +23,7 @@ namespace Event_Management_API.Controllers
         // POST: Create a new event
         // ============================================
         [HttpPost("AddNewEvent")]
+
         public async Task<ActionResult<EventReadDto>> Create(
             [FromBody] EventCreateDto dto,
             CancellationToken ct)

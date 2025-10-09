@@ -9,8 +9,6 @@ namespace Event_Management_API.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
-    [Authorize]
-
     public class AuthController : ControllerBase
     {
         private readonly IConfiguration _config;
@@ -20,13 +18,15 @@ namespace Event_Management_API.Controllers
             _config = config;
         }
 
-        // ======================================================
+        // ======================
         // POST: /api/auth/login
-        // ======================================================
+        // ======================
+
         [HttpPost("login")]
+        [AllowAnonymous]
         public IActionResult Login([FromBody] LoginRequest request)
         {
-            // 🔹 Simple static user check (you can replace with database check)
+            // Simple static user check (you can replace with database check)
             if (request.Username == "admin" && request.Password == "admin123")
             {
                 var token = GenerateJwtToken(request.Username);
@@ -36,9 +36,9 @@ namespace Event_Management_API.Controllers
             return Unauthorized("Invalid username or password.");
         }
 
-        // ======================================================
+        // ===========================
         // Helper: Generate JWT Token
-        // ======================================================
+        // ============================
         private string GenerateJwtToken(string username)
         {
             var jwtSettings = _config.GetSection("Jwt");
